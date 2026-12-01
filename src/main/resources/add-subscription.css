@@ -1,0 +1,136 @@
+.field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a1a;
+}
+
+.required-star {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d32f2f;
+}
+
+.entry-field {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-pref-height: 42;
+}
+
+.text-field.entry-field {
+    -fx-padding: 8 12;
+    -fx-prompt-text-fill: #aaaaaa;
+}
+
+.combo-box.entry-field {
+    -fx-background-insets: 0;
+    -fx-padding: 0 8 0 8;
+}
+
+.combo-box.entry-field > .list-cell {
+    -fx-text-fill: #222222;
+    -fx-font-size: 14px;
+    -fx-padding: 0 4 0 4;
+}
+
+.combo-box.entry-field > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box.entry-field .arrow {
+    -fx-background-color: #666666;
+}
+
+.date-picker.entry-field {
+    -fx-background-insets: 0;
+}
+
+.date-picker.entry-field > .text-field {
+    -fx-background-color: transparent;
+    -fx-prompt-text-fill: #aaaaaa;
+    -fx-font-size: 14px;
+}
+
+.date-picker.entry-field > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 8 8 0;
+}
+
+.text-field.entry-field:focused,
+.combo-box.entry-field:focused,
+.date-picker.entry-field:focused {
+    -fx-border-color: #296c34;
+}
+
+.entry-field.invalid {
+    -fx-border-color: #c62828;
+}
+
+.field-error {
+    -fx-text-fill: #c62828;
+    -fx-font-size: 12px;
+}
+
+.avatar {
+    -fx-background-color: #ececec;
+    -fx-background-radius: 50;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-alignment: center;
+}
+
+.avatar-letter {
+    -fx-text-fill: #666666;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.save-entry-button {
+    -fx-background-color: #296c34;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 28;
+    -fx-cursor: hand;
+}
+
+.save-entry-button:hover {
+    -fx-background-color: #1d5026;
+}
+
+.form-banner {
+    -fx-background-radius: 8;
+    -fx-padding: 12 14;
+    -fx-font-size: 14px;
+}
+
+.form-banner.success {
+    -fx-background-color: #e7f6ea;
+    -fx-text-fill: #1d5026;
+}
+
+.form-banner.error {
+    -fx-background-color: #fdecea;
+    -fx-text-fill: #b71c1c;
+}
+
+.cancel-edit-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 8;
+    -fx-text-fill: #333333;
+    -fx-font-size: 15px;
+    -fx-padding: 11 24;
+    -fx-cursor: hand;
+}
+
+.cancel-edit-button:hover {
+    -fx-background-color: #f4f4f4;
+}
