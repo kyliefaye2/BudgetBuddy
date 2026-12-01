@@ -9,12 +9,14 @@ public class DealsView extends BorderPane {
     private TextField searchField;
     private ToggleGroup categoryGroup;
     private VBox dealsContainer;
+    private Runnable onDashboardSelected;
 
     public DealsView() {
         getStyleClass().add("deals-page");
 
         setLeft(createSidebar());
         setCenter(createMainContent());
+
     }
 
     // Creates the navigation sidebar
@@ -44,6 +46,13 @@ public class DealsView extends BorderPane {
 
             if (page.equals("Deals")) {
                 button.getStyleClass().add("active-nav");
+            }
+            if (page.equals("Dashboard")) {
+                button.setOnAction(event -> {
+                    if (onDashboardSelected != null) {
+                        onDashboardSelected.run();
+                    }
+                });
             }
 
             sidebar.getChildren().add(button);
@@ -149,5 +158,9 @@ public class DealsView extends BorderPane {
 
     public VBox getDealsContainer() {
         return dealsContainer;
+    }
+
+    public void setOnDashboardSelected(Runnable action) {
+        this.onDashboardSelected = action;
     }
 }

@@ -14,6 +14,9 @@ import javafx.stage.Stage;
 
 import java.util.function.Consumer;
 
+import edu.utsa.cs3443.budgetbuddydeals.controller.DashboardController;
+import edu.utsa.cs3443.budgetbuddydeals.view.DashboardView;
+
 public class HelloApplication extends Application {
 
     @Override
@@ -22,12 +25,14 @@ public class HelloApplication extends Application {
         // Initialize the view and controller
         DealsView dealsView = new DealsView();
         AddSubscriptionView addView = new AddSubscriptionView();
+        DashboardView dashboardView = new DashboardView();
+        new DashboardController(dashboardView);
+
         new DealsController(dealsView, getHostServices());
         AddSubscriptionController addController = new AddSubscriptionController(addView);
 
         // Create the application scene
-        Scene scene = new Scene(dealsView, 1100, 780);
-
+        Scene scene = new Scene(dashboardView, 1100, 780);
         // Apply CSS styling
         scene.getStylesheets().add(
                 getClass().getResource("/deals.css").toExternalForm()
@@ -37,10 +42,15 @@ public class HelloApplication extends Application {
         );
 
         Consumer<String> navigate = page -> {
-            if ("Add Subscription".equals(page) && scene.getRoot() != addView) {
+            if ("Dashboard".equals(page) && scene.getRoot() != dashboardView) {
+                scene.setRoot(dashboardView);
+                stage.setTitle("BudgetBuddy - Dashboard");
+
+            } else if ("Add Subscription".equals(page) && scene.getRoot() != addView) {
                 addController.startNewEntry();
                 scene.setRoot(addView);
                 stage.setTitle("BudgetBuddy - Add Subscription");
+
             } else if ("Deals".equals(page) && scene.getRoot() != dealsView) {
                 scene.setRoot(dealsView);
                 stage.setTitle("BudgetBuddy - Discover Deals");
@@ -49,8 +59,15 @@ public class HelloApplication extends Application {
         wireSidebar(dealsView.getLeft(), navigate);
         addView.setOnNavigate(navigate);
 
+        dashboardView.setOnDealsSelected(
+                () -> navigate.accept("Deals")
+        );
+        dashboardView.setOnAddEntrySelected(
+                () -> navigate.accept("Add Subscription")
+        );
+
         // Display the application
-        stage.setTitle("BudgetBuddy - Discover Deals");
+        stage.setTitle("BudgetBuddy - Dashboard");
         stage.setScene(scene);
         stage.setMinWidth(900);
         stage.setMinHeight(640);
