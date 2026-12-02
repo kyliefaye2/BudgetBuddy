@@ -2,8 +2,10 @@ package edu.utsa.cs3443.budgetbuddydeals;
 
 import edu.utsa.cs3443.budgetbuddydeals.controller.AddSubscriptionController;
 import edu.utsa.cs3443.budgetbuddydeals.controller.DealsController;
+import edu.utsa.cs3443.budgetbuddydeals.model.EntryManager;
 import edu.utsa.cs3443.budgetbuddydeals.view.AddSubscriptionView;
 import edu.utsa.cs3443.budgetbuddydeals.view.DealsView;
+import edu.utsa.cs3443.budgetbuddydeals.view.TrackedEntriesView;
 
 import javafx.application.Application;
 import javafx.scene.Node;
@@ -29,7 +31,10 @@ public class HelloApplication extends Application {
         new DashboardController(dashboardView);
 
         new DealsController(dealsView, getHostServices());
-        AddSubscriptionController addController = new AddSubscriptionController(addView);
+        EntryManager entries = new EntryManager();
+        AddSubscriptionController addController = new AddSubscriptionController(addView, entries);
+        TrackedEntriesView subscriptionsView = new TrackedEntriesView(entries, false);
+        TrackedEntriesView savingsView = new TrackedEntriesView(entries, true);
 
         // Create the application scene
         Scene scene = new Scene(dashboardView, 1100, 780);
@@ -54,10 +59,19 @@ public class HelloApplication extends Application {
             } else if ("Deals".equals(page) && scene.getRoot() != dealsView) {
                 scene.setRoot(dealsView);
                 stage.setTitle("BudgetBuddy - Discover Deals");
+            } else if ("My Subscriptions".equals(page) || "Savings History".equals(page)) {
+                TrackedEntriesView view = "My Subscriptions".equals(page) ? subscriptionsView : savingsView;
+                view.refresh();
+                scene.setRoot(view);
+                stage.setTitle("BudgetBuddy - " + page);
             }
         };
         wireSidebar(dealsView.getLeft(), navigate);
         addView.setOnNavigate(navigate);
+        subscriptionsView.setOnNavigate(navigate);
+        savingsView.setOnNavigate(navigate);
+        dashboardView.setOnMySubscriptionsSelected(() -> navigate.accept("My Subscriptions"));
+        dashboardView.setOnSavingsHistorySelected(() -> navigate.accept("Savings History"));
 
         dashboardView.setOnDealsSelected(
                 () -> navigate.accept("Deals")
