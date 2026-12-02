@@ -1,0 +1,24 @@
+id,entryType,category,brand,details,cost,billingCycle,amountSaved,startDate,expirationDate,link
+1,Discount,Software,GitHub,Student Developer Pack,0.00,One-time,120.00,2026-01-12,2027-01-12,https://education.github.com
+2,Subscription,Streaming,Spotify,Student Premium,5.99,Monthly,5.00,2026-02-03,2027-02-03,https://www.spotify.com/student
+3,Discount,Retail,Apple,Education Pricing,0.00,One-time,100.00,2026-02-20,2027-02-20,https://www.apple.com/us-edu/store
+4,Subscription,Software,Adobe,Creative Cloud Student,19.99,Monthly,35.00,2026-03-08,2027-03-08,https://www.adobe.com/creativecloud/buy/students.html
+5,Discount,Food,Grubhub,UT San Antonio Discount,0.00,One-time,12.50,2026-03-25,2027-03-25,https://www.grubhub.com
+6,Discount,Software,Canva,Pro Student Package,0.00,One-time,54.99,2026-04-10,2027-04-10,https://www.canva.com/education
+7,Subscription,Streaming,YouTube,Premium Student,7.99,Monthly,6.00,2026-04-18,2027-04-18,https://www.youtube.com/premium/student
+8,Discount,Travel,Amtrak,Student Advantage,0.00,One-time,40.00,2026-05-05,2027-05-05,https://www.amtrak.com
+9,Discount,Retail,Marshalls,Student Pack,0.00,One-time,18.00,2026-05-22,2026-12-31,https://www.marshalls.com
+10,Subscription,Software,Notion,Plus Education Plan,0.00,Yearly,48.00,2026-06-02,2027-06-02,https://www.notion.so/product/notion-for-education
+11,Subscription,Streaming,Hulu,Student Plan,1.99,Monthly,10.00,2026-06-15,2026-12-20,https://www.hulu.com/student
+12,Discount,Retail,Best Buy,Student Deals,0.00,One-time,75.00,2026-07-09,2027-07-09,https://www.bestbuy.com
+13,Subscription,Software,Microsoft,Office 365 Student,0.00,Yearly,69.99,2026-07-28,2027-07-28,https://www.microsoft.com/education
+14,Discount,Food,Starbucks,Student Discount,0.00,One-time,8.50,2026-08-14,2027-08-14,
+15,Discount,Software,JetBrains,Student License,0.00,One-time,89.00,2026-08-30,2027-08-30,https://www.jetbrains.com/community/education
+16,Subscription,Streaming,Apple Music,Student Plan,5.99,Monthly,5.00,2026-09-10,2027-09-10,https://www.apple.com/apple-music
+17,Discount,Retail,Nike,Student Discount,0.00,One-time,30.00,2026-09-24,2027-09-24,https://www.nike.com
+18,Discount,Software,Figma,Education Plan,0.00,One-time,144.00,2026-10-06,2027-10-06,https://www.figma.com/education
+19,Discount,Retail,Dell,University Store,0.00,One-time,60.00,2026-10-21,2027-10-21,https://www.dell.com
+20,Discount,Food,Grubhub,Student Membership,0.00,One-time,12.00,2026-11-04,2027-11-04,https://www.grubhub.com
+21,Discount,Retail,Target,Circle Student Deal,0.00,One-time,15.00,2026-11-18,2027-11-18,https://www.target.com
+22,Subscription,Streaming,Peacock,Student Plan,2.99,Monthly,14.00,2026-12-01,2027-12-01,https://www.peacocktv.com
+23,Discount,Food,Panera,Student Discount,0.00,One-time,18.00,2026-12-01,2027-12-01,
