@@ -3,15 +3,19 @@ package edu.utsa.cs3443.budgetbuddydeals;
 import edu.utsa.cs3443.budgetbuddydeals.controller.AddSubscriptionController;
 import edu.utsa.cs3443.budgetbuddydeals.controller.DealsController;
 import edu.utsa.cs3443.budgetbuddydeals.model.EntryManager;
+import edu.utsa.cs3443.budgetbuddydeals.model.TrackedEntry;
 import edu.utsa.cs3443.budgetbuddydeals.view.AddSubscriptionView;
 import edu.utsa.cs3443.budgetbuddydeals.view.DealsView;
+import edu.utsa.cs3443.budgetbuddydeals.view.Toast;
 import edu.utsa.cs3443.budgetbuddydeals.view.TrackedEntriesView;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 import java.util.function.Consumer;
@@ -73,6 +77,19 @@ public class HelloApplication extends Application {
         dashboardView.setOnMySubscriptionsSelected(() -> navigate.accept("My Subscriptions"));
         dashboardView.setOnSavingsHistorySelected(() -> navigate.accept("Savings History"));
 
+        // After the Add Subscription form is saved: open My Subscriptions,
+        // highlight the new row, and show a "added" confirmation.
+        addController.setOnSaved(saved -> {
+            navigate.accept("My Subscriptions");
+            highlightEntry(subscriptionsView, saved);
+
+            String action = addController.wasLastSaveAnEdit() ? " updated" : " added";
+            Toast.showSuccess(stage,
+                    saved.getEntryType() + action,
+                    saved.getBrand() + " · " + saved.getCostLabel()
+                            + " · Expires " + saved.getExpirationLabel());
+        });
+
         dashboardView.setOnDealsSelected(
                 () -> navigate.accept("Deals")
         );
@@ -98,6 +115,23 @@ public class HelloApplication extends Application {
             if (child instanceof Button button) {
                 String page = button.getText();
                 button.setOnAction(event -> navigate.accept(page));
+            }
+        }
+    }
+
+    // Selects and scrolls to the saved entry in a page's table
+    // without changing that page's code.
+    private void highlightEntry(Parent page, TrackedEntry saved) {
+        if (!(page.lookup(".table-view") instanceof TableView<?> table)) {
+            return;
+        }
+        for (Object item : table.getItems()) {
+            if (item instanceof TrackedEntry entry && entry.getId().equals(saved.getId())) {
+                int row = table.getItems().indexOf(item);
+                table.getSelectionModel().select(row);
+                table.scrollTo(row);
+                Platform.runLater(table::requestFocus);
+                return;
             }
         }
     }

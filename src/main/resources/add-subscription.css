@@ -134,3 +134,42 @@
 .cancel-edit-button:hover {
     -fx-background-color: #f4f4f4;
 }
+
+/* Toast shown after an entry is saved */
+.toast {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #c8edce;
+    -fx-border-width: 0 0 0 5;
+    -fx-border-radius: 10;
+    -fx-padding: 14 18 14 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 14, 0, 0, 4);
+    -fx-cursor: hand;
+    -fx-font-family: "Arial";
+}
+
+.toast-icon-circle {
+    -fx-background-color: #296c34;
+    -fx-background-radius: 50;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+}
+
+.toast-icon {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.toast-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d5026;
+}
+
+.toast-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}

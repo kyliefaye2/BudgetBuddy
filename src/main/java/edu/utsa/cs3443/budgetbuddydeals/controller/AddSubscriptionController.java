@@ -24,6 +24,7 @@ public class AddSubscriptionController {
     private final EntryManager manager;
     private TrackedEntry editing;
     private Consumer<TrackedEntry> onSaved;
+    private boolean lastSaveWasEdit;
 
     public AddSubscriptionController(AddSubscriptionView view) {
         this(view, new EntryManager());
@@ -39,6 +40,11 @@ public class AddSubscriptionController {
     /** Runs after every successful save with the stored entry. */
     public void setOnSaved(Consumer<TrackedEntry> onSaved) {
         this.onSaved = onSaved;
+    }
+
+    /** True if the most recent save changed an existing entry instead of adding one. */
+    public boolean wasLastSaveAnEdit() {
+        return lastSaveWasEdit;
     }
 
     /** Empties the form so a new entry can be added. */
@@ -154,6 +160,7 @@ public class AddSubscriptionController {
 
         try {
             boolean wasEditing = editing != null;
+            lastSaveWasEdit = wasEditing;
             TrackedEntry saved = wasEditing
                     ? manager.updateEntry(entry)
                     : manager.addEntry(entry);
