@@ -4,6 +4,9 @@ import edu.utsa.cs3443.budgetbuddydeals.controller.AddSubscriptionController;
 import edu.utsa.cs3443.budgetbuddydeals.controller.DealsController;
 import edu.utsa.cs3443.budgetbuddydeals.view.AddSubscriptionView;
 import edu.utsa.cs3443.budgetbuddydeals.view.DealsView;
+import edu.utsa.cs3443.budgetbuddydeals.controller.MySubscriptionsController;
+import edu.utsa.cs3443.budgetbuddydeals.model.EntryManager;
+import edu.utsa.cs3443.budgetbuddydeals.view.MySubscriptionsView;
 
 import javafx.application.Application;
 import javafx.scene.Node;
@@ -22,17 +25,23 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) {
 
+        // Shared storage manager so Add and My Subscriptions read/write the same CSV.
+        EntryManager entryManager = new EntryManager();
+
         // Initialize the view and controller
         DealsView dealsView = new DealsView();
         AddSubscriptionView addView = new AddSubscriptionView();
         DashboardView dashboardView = new DashboardView();
+        MySubscriptionsView mySubscriptionsView = new MySubscriptionsView();
         new DashboardController(dashboardView);
 
         new DealsController(dealsView, getHostServices());
-        AddSubscriptionController addController = new AddSubscriptionController(addView);
+        AddSubscriptionController addController = new AddSubscriptionController(addView, entryManager);
+        MySubscriptionsController mySubscriptionsController =
+                new MySubscriptionsController(mySubscriptionsView, entryManager);
 
         // Create the application scene
-        Scene scene = new Scene(dashboardView, 1100, 780);
+        Scene scene = new Scene(mySubscriptionsView, 1100, 780);
         // Apply CSS styling
         scene.getStylesheets().add(
                 getClass().getResource("/deals.css").toExternalForm()
@@ -46,7 +55,12 @@ public class HelloApplication extends Application {
                 scene.setRoot(dashboardView);
                 stage.setTitle("BudgetBuddy - Dashboard");
 
-            } else if ("Add Subscription".equals(page) && scene.getRoot() != addView) {
+            } else if ("My Subscriptions".equals(page)) {
+                mySubscriptionsController.refresh();
+                scene.setRoot(mySubscriptionsView);
+                stage.setTitle("BudgetBuddy - My Subscriptions");
+
+            } else if ("Add Subscription".equals(page)) {
                 addController.startNewEntry();
                 scene.setRoot(addView);
                 stage.setTitle("BudgetBuddy - Add Subscription");
@@ -59,12 +73,24 @@ public class HelloApplication extends Application {
         wireSidebar(dealsView.getLeft(), navigate);
         addView.setOnNavigate(navigate);
 
-        dashboardView.setOnDealsSelected(
-                () -> navigate.accept("Deals")
-        );
-        dashboardView.setOnAddEntrySelected(
-                () -> navigate.accept("Add Subscription")
-        );
+        mySubscriptionsView.setOnNavigate(navigate);
+
+        // Wire Add, Edit, and Save flows for My Subscriptions.
+        mySubscriptionsController.setOnAddSubscription(() -> navigate.accept("Add Subscription"));
+        mySubscriptionsController.setOnEditEntry(entry -> {
+            addController.editEntry(entry);
+            scene.setRoot(addView);
+            stage.setTitle("BudgetBuddy - Edit Subscription");
+        });
+
+        addController.setOnSaved(saved -> {
+            mySubscriptionsController.refresh();
+            navigate.accept("My Subscriptions");
+        });
+
+        dashboardView.setOnDealsSelected(() -> navigate.accept("Deals"));
+        dashboardView.setOnAddEntrySelected(() -> navigate.accept("Add Subscription"));
+        dashboardView.setOnMySubscriptionsSelected(() -> navigate.accept("My Subscriptions"));
 
         // Display the application
         stage.setTitle("BudgetBuddy - Dashboard");
