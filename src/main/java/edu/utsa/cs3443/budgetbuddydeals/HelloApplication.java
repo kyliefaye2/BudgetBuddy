@@ -2,8 +2,10 @@ package edu.utsa.cs3443.budgetbuddydeals;
 
 import edu.utsa.cs3443.budgetbuddydeals.controller.AddSubscriptionController;
 import edu.utsa.cs3443.budgetbuddydeals.controller.DealsController;
+import edu.utsa.cs3443.budgetbuddydeals.controller.SavingsHistoryController;
 import edu.utsa.cs3443.budgetbuddydeals.view.AddSubscriptionView;
 import edu.utsa.cs3443.budgetbuddydeals.view.DealsView;
+import edu.utsa.cs3443.budgetbuddydeals.view.SavingsHistoryView;
 
 import javafx.application.Application;
 import javafx.scene.Node;
@@ -30,6 +32,8 @@ public class HelloApplication extends Application {
 
         new DealsController(dealsView, getHostServices());
         AddSubscriptionController addController = new AddSubscriptionController(addView);
+        SavingsHistoryView savingsView = new SavingsHistoryView();
+        SavingsHistoryController savingsController = new SavingsHistoryController(savingsView);
 
         // Create the application scene
         Scene scene = new Scene(dashboardView, 1100, 780);
@@ -39,6 +43,9 @@ public class HelloApplication extends Application {
         );
         scene.getStylesheets().add(
                 getClass().getResource("/add-subscription.css").toExternalForm()
+        );
+        scene.getStylesheets().add(
+                getClass().getResource("/savings-history.css").toExternalForm()
         );
 
         Consumer<String> navigate = page -> {
@@ -54,16 +61,26 @@ public class HelloApplication extends Application {
             } else if ("Deals".equals(page) && scene.getRoot() != dealsView) {
                 scene.setRoot(dealsView);
                 stage.setTitle("BudgetBuddy - Discover Deals");
+
+            } else if ("Savings History".equals(page) && scene.getRoot() != savingsView) {
+                // reload so entries saved on the Add page show up
+                savingsController.refresh();
+                scene.setRoot(savingsView);
+                stage.setTitle("BudgetBuddy - Savings History");
             }
         };
         wireSidebar(dealsView.getLeft(), navigate);
         addView.setOnNavigate(navigate);
+        savingsView.setOnNavigate(navigate);
 
         dashboardView.setOnDealsSelected(
                 () -> navigate.accept("Deals")
         );
         dashboardView.setOnAddEntrySelected(
                 () -> navigate.accept("Add Subscription")
+        );
+        dashboardView.setOnSavingsHistorySelected(
+                () -> navigate.accept("Savings History")
         );
 
         // Display the application
